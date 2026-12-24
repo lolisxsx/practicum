@@ -1,0 +1,42 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=20209)
+  Read of size 4 at 0x55b93f54802c by thread T2:
+    #0 worker src/race.c:14 (race_tsan+0x12bd) 
+
+  Previous write of size 4 at 0x55b93f54802c by thread T1:
+    #0 worker src/race.c:14 (race_tsan+0x12d5) 
+
+  Location is global 'counter' of size 4 at 0x55b93f54802c (race_tsan+0x402c)
+
+  Thread T2 (tid=20212, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) 
+    #1 main src/race.c:24 (race_tsan+0x1361) 
+
+  Thread T1 (tid=20211, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) 
+    #1 main src/race.c:23 (race_tsan+0x1340) 
+
+SUMMARY: ThreadSanitizer: data race src/race.c:14 in worker
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=20209)
+  Write of size 4 at 0x55b93f54802c by thread T2:
+    #0 worker src/race.c:14 (race_tsan+0x12d5) 
+
+  Previous write of size 4 at 0x55b93f54802c by thread T1:
+    #0 worker src/race.c:14 (race_tsan+0x12d5) 
+
+  Location is global 'counter' of size 4 at 0x55b93f54802c (race_tsan+0x402c)
+
+  Thread T2 (tid=20212, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) 
+    #1 main src/race.c:24 (race_tsan+0x1361) 
+
+  Thread T1 (tid=20211, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) 
+    #1 main src/race.c:23 (race_tsan+0x1340) 
+
+SUMMARY: ThreadSanitizer: data race src/race.c:14 in worker
+==================
+ThreadSanitizer: reported 2 warnings
+ожидалось 2000000, получено 2000000, потеряно 0
